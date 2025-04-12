@@ -1,41 +1,59 @@
-ervices:
+version: '3.8'
+
+services:
   nginx:
     build: ./requirements/nginx
+    container_name: nginx
     ports:
       - "443:443"
-    volumes:
-      - wordpress_files:/var/www/html
-    env_file:
-      - .env
+    restart: always
     networks:
       - inception
-    restart: always
-
-  wordpress:
-    build: ./requirements/wordpress
-    volumes:
-      - wordpress_files:/var/www/html
-    env_file:
-      - .env
-    depends_on:
-      - mariadb
-    networks:
-      - inception
-    restart: always
-
-  mariadb:
-    build: ./requirements/mariadb
-    volumes:
-      - mariadb_data:/var/lib/mysql
-    env_file:
-      - .env
-    networks:
-      - inception
-    restart: always
-
-volumes:
-  wordpress_files:
-  mariadb_data:
 
 networks:
   inception:
+    driver: bridge
+
+
+
+# services:
+#   nginx:
+#     build: ./requirements/nginx
+#     ports:
+#       - "443:443"
+#     volumes:
+#       - wordpress_files:/var/www/html
+#     env_file:
+#       - .env
+#     networks:
+#       - inception
+#     restart: always
+
+#   wordpress:
+#     build: ./requirements/wordpress
+#     volumes:
+#       - wordpress_files:/var/www/html
+#     env_file:
+#       - .env
+#     depends_on:
+#       - mariadb
+#     networks:
+#       - inception
+#     restart: always
+
+#   mariadb:
+#     build: ./requirements/mariadb
+#     volumes:
+#       - mariadb_data:/var/lib/mysql
+#     env_file:
+#       - .env
+#     networks:
+#       - inception
+#     restart: always
+
+# volumes:
+#   wordpress_files:
+#   mariadb_data:
+
+# networks:
+#   inception:
