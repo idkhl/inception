@@ -45,7 +45,7 @@ services:
     restart: always
 
 volumes:
-  wordpress_data: 
+  wordpress_files: 
     driver: local
     driver_opts:
       type: none
