@@ -4,8 +4,7 @@ RUN apt update && apt install -y \
     php php-fpm php-mysql curl mariadb-client unzip && \
     rm -rf /var/lib/apt/lists/*
 
-RUN apt update && apt install -y \
-    php php-fpm php7.4-fpm php-mysql curl mariadb-client unzip
+RUN apt install -y php php-fpm php-mysql
 
 WORKDIR /var/www/html
 

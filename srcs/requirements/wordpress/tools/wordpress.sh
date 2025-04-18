@@ -11,12 +11,16 @@ chown -R www-data:www-data /var/www/html
 if [ ! -f /var/www/html/wp-config.php ]; then
 	rm -rf /var/www/html/*
 	wp core download --allow-root
+	echo "Waiting for MariaDB..."
+	until mysqladmin ping -h"$DB_HOST" --silent; do
+		sleep 1
+	done
 	wp config create --dbname=${MYSQL_DATABASE} \
 			--dbuser=${MYSQL_USER} \
 			--dbpass=${MYSQL_PASSWORD} \
 			--dbhost=mariadb \
 			--allow-root
-	wp core install --url=${DOMAINE_NAME} \
+	wp core install --url=${DOMAIN_NAME} \
 			--title="Wordpress" \
 			--admin_user=${WP_ADMIN_USER} \
 			--admin_password=${WP_ADMIN_PASSWORD} \
@@ -46,4 +50,4 @@ wp rewrite flush --allow-root
 
 touch START
 
-exec php-fpm7.4
+exec php-fpm
