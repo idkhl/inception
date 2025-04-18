@@ -4,6 +4,9 @@ RUN apt update && apt install -y \
     php php-fpm php-mysql curl mariadb-client unzip && \
     rm -rf /var/lib/apt/lists/*
 
+RUN apt update && apt install -y \
+    php php-fpm php7.4-fpm php-mysql curl mariadb-client unzip ...
+
 WORKDIR /var/www/html
 
 RUN curl -O https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar && \
