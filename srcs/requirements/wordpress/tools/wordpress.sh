@@ -18,7 +18,7 @@ if [ ! -f /var/www/html/wp-config.php ]; then
 	wp config create --dbname=${MYSQL_DATABASE} \
 			--dbuser=${MYSQL_USER} \
 			--dbpass=${MYSQL_PASSWORD} \
-			--dbhost=mariadb \
+			--dbhost=${DB_HOST} \
 			--allow-root
 	wp core install --url=${DOMAIN_NAME} \
 			--title="Wordpress" \
@@ -50,4 +50,4 @@ wp rewrite flush --allow-root
 
 touch START
 
-exec php-fpm
+exec php-fpm7.4
