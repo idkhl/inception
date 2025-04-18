@@ -49,16 +49,16 @@ volumes:
     driver: local
     driver_opts:
       type: none
-      device: /home/nadjemia42/data/wordpress
+      device: /home/idakhlao/data/wordpress
       o: bind
   mariadb_data:
     driver: local
     driver_opts:
       type: none
-      device: /home/nadjemia42/data/mariadb
+      device: /home/idakhlao/data/mariadb
       o: bind
 
 networks:
-   inception:
-     driver : bridge
+    inception:
+      driver : bridge
 

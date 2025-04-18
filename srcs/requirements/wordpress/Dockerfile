@@ -10,7 +10,7 @@ RUN curl -O https://wordpress.org/latest.tar.gz && \
     mv wordpress/* . && \
     rm -rf wordpress latest.tar.gz
 
-COPY tools/wp-setup.sh /tmp/wp-setup.sh
-RUN chmod +x /tmp/wp-setup.sh
+COPY tools/wordpress.sh /tmp/wordpress.sh
+RUN chmod +x /tmp/wordpress.sh
 
 EXPOSE 9000
