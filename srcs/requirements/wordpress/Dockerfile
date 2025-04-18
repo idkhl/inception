@@ -11,6 +11,6 @@ RUN curl -O https://wordpress.org/latest.tar.gz && \
     rm -rf wordpress latest.tar.gz
 
 COPY tools/wordpress.sh /wordpress.sh
-RUN chmod +x /tmp/wordpress.sh
+RUN chmod +x /wordpress.sh
 
 EXPOSE 9000
