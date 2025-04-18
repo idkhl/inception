@@ -1,6 +1,6 @@
 #!/bin/bash
 
-if [[ "$WP_ADMIN" =~ admin ]]; then
+if [[ "$WP_ADMIN_USER" =~ admin ]]; then
 	echo "Error: Admin name cannot contains 'admin'"
 	exit 1
 fi
@@ -11,14 +11,14 @@ chown -R www-data:www-data /var/www/html
 if [ ! -f /var/www/html/wp-config.php ]; then
 	rm -rf /var/www/html/*
 	wp core download --allow-root
-	wp config create --dbname=${SQL_DATABASE} \
-			--dbuser=${SQL_USER} \
-			--dbpass=${SQL_PASSWORD} \
+	wp config create --dbname=${MYSQL_DATABASE} \
+			--dbuser=${MYSQL_USER} \
+			--dbpass=${MYSQL_PASSWORD} \
 			--dbhost=mariadb \
 			--allow-root
 	wp core install --url=${DOMAINE_NAME} \
 			--title="Wordpress" \
-			--admin_user=${WP_ADMIN} \
+			--admin_user=${WP_ADMIN_USER} \
 			--admin_password=${WP_ADMIN_PASSWORD} \
 			--admin_email=${WP_ADMIN_EMAIL} \
 			--allow-root
