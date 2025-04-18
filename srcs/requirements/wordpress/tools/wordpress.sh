@@ -46,4 +46,4 @@ wp rewrite flush --allow-root
 
 touch START
 
-exec php-fpm7.3 -F
+exec php-fpm
