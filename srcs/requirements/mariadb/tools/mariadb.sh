@@ -21,11 +21,11 @@ else
 	until mysqladmin ping >/dev/null 2>&1; do
 		sleep 2
 	done
-	mysql -uroot -p${SQL_ROOT_PASSWORD} -e "SELECT User FROM mysql.user WHERE User='$MYSQL_USER'" | grep -q $MYSQL_USER
+	mysql -uroot -p${MYSQL_ROOT_PASSWORD} -e "SELECT User FROM mysql.user WHERE User='$MYSQL_USER'" | grep -q $MYSQL_USER
 	USER_EXISTS=$?
 
 	if [ $USER_EXISTS -ne 0 ]; then
-		mysql -uroot -p$MYSQL_ROOT_PASSWORD -e "CREATE DATABASE IF NOT EXISTS ${SQL_DATABASE};"
+		mysql -uroot -p$MYSQL_ROOT_PASSWORD -e "CREATE DATABASE IF NOT EXISTS ${MYSQL_DATABASE};"
 		mysql -uroot -p$MYSQL_ROOT_PASSWORD -e "CREATE USER IF NOT EXISTS '$MYSQL_USER'@'%' IDENTIFIED BY '$MYSQL_PASSWORD';"
 		mysql -uroot -p$MYSQL_ROOT_PASSWORD -e "GRANT ALL PRIVILEGES ON $MYSQL_DATABASE.* TO '$MYSQL_USER'@'%';"
 		mysql -uroot -p$MYSQL_ROOT_PASSWORD -e "FLUSH PRIVILEGES;"
