@@ -1,8 +1,12 @@
+.PHONY: all down re
 
 all:
-	docker-compose -f srcs/docker-compose.yml up --build
+	docker-compose -f srcs/docker-compose.yml up --build -d
 
 down:
 	docker-compose -f srcs/docker-compose.yml down
+	docker volume rm srcs_mariadb_data srcs_wordpress_data
 
-re: down all
+re:
+	$(MAKE) down
+	$(MAKE) all

@@ -16,5 +16,5 @@ RUN chmod +x /nginx.sh
 
 EXPOSE 443
 
-ENTRYPOINT ["/nginx.sh"]
+CMD ["/nginx.sh"]
 

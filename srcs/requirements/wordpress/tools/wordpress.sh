@@ -12,9 +12,12 @@ if [ ! -f /var/www/html/wp-config.php ]; then
 	rm -rf /var/www/html/*
 	wp core download --allow-root
 	echo "Waiting for MariaDB..."
-	until mysqladmin ping -h"$DB_HOST" --silent; do
-		sleep 1
+	until echo "SHOW DATABASES;" | mysql -h"$DB_HOST" -u"$MYSQL_USER" -p"$MYSQL_PASSWORD" &>/dev/null
+	do
+		echo "Waiting for MariaDB to be ready..."
+		sleep 2
 	done
+
 	wp config create --dbname=${MYSQL_DATABASE} \
 			--dbuser=${MYSQL_USER} \
 			--dbpass=${MYSQL_PASSWORD} \
@@ -22,7 +25,7 @@ if [ ! -f /var/www/html/wp-config.php ]; then
 			--allow-root
 	wp core install --url=${DOMAIN_NAME} \
 			--title="Wordpress" \
-			--admin_user=${WP_ADMIN_USER} \
+			--admin_user=${WP_ADMIN_USER} \localhost
 			--admin_password=${WP_ADMIN_PASSWORD} \
 			--admin_email=${WP_ADMIN_EMAIL} \
 			--allow-root
@@ -47,7 +50,6 @@ wp search-replace "https://example.com" "https://$DOMAIN_NAME" --all-tables --al
 wp cache flush --allow-root
 wp rewrite flush --allow-root
 
+touch /var/www/html/START
 
-touch START
-
-exec php-fpm7.4
+exec php-fpm7.3 -F
