@@ -44,7 +44,7 @@ if [ -d /var/www/html ]; then
 	find /var/www/html/ -type f -exec chmod 644 {} \;
 fi
 
-wp option update siteur1 "https://$DOMAIN_NAME" --allow-root
+wp option update siteurl "https://$DOMAIN_NAME" --allow-root
 wp option update home "https://$DOMAIN_NAME" --allow-root
 wp search-replace "https://example.com" "https://$DOMAIN_NAME" --all-tables --allow-root
 wp cache flush --allow-root
