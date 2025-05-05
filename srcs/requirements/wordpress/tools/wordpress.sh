@@ -1,5 +1,7 @@
 #!/bin/bash
 
+set -x
+
 if [[ "$WP_ADMIN_USER" =~ admin ]]; then
 	echo "Error: Admin name cannot contains 'admin'"
 	exit 1
@@ -25,7 +27,7 @@ if [ ! -f /var/www/html/wp-config.php ]; then
 			--allow-root
 	wp core install --url=${DOMAIN_NAME} \
 			--title="Wordpress" \
-			--admin_user=${WP_ADMIN_USER} \localhost
+			--admin_user=${WP_ADMIN_USER} \
 			--admin_password=${WP_ADMIN_PASSWORD} \
 			--admin_email=${WP_ADMIN_EMAIL} \
 			--allow-root
@@ -53,3 +55,26 @@ wp rewrite flush --allow-root
 touch /var/www/html/START
 
 exec php-fpm7.3 -F
+
+
+
+# docker exec -it wordpress bash
+# wp core install --url=${DOMAIN_NAME} \
+#     --title="Wordpress" \
+#     --admin_user=${WP_ADMIN_USER} \
+#     --admin_password=${WP_ADMIN_PASSWORD} \
+#     --admin_email=${WP_ADMIN_EMAIL} \
+#     --allow-root
+
+
+# docker exec -it wordpress bash
+# mysql -h"$DB_HOST" -u"$MYSQL_USER" -p"$MYSQL_PASSWORD" -e "SHOW DATABASES;"
+
+
+# docker exec -it wordpress bash
+# ls -l /var/www/html/
+
+# docker exec -it wordpress bash
+# chown -R www-data:www-data /var/www/html
+# find /var/www/html -type d -exec chmod 755 {} \;
+# find /var/www/html -type f -exec chmod 644 {} \;
