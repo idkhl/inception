@@ -3,7 +3,7 @@
 set -x
 
 if [[ "$WP_ADMIN_USER" =~ admin ]]; then
-	echo "Error: Admin name cannot contains 'admin'"
+	echo "Error: Admin name cannot contain 'admin'"
 	exit 1
 fi
 
